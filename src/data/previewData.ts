@@ -34,7 +34,7 @@ export const PREVIEW_SITE_SETTINGS: SiteSettings = {
   shopee_store_url: '',
   contact_email: 'concierge@lareineparfums.com',
   contact_phone: '+62 21 5550 1890',
-  contact_address: 'Senopati Atelier No. 18, Jakarta Selatan',
+  contact_address: 'jl. Sukajadi No. 10, pekanbaru',
 };
 
 export const PREVIEW_CATEGORIES: Category[] = [
