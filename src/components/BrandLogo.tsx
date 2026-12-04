@@ -3,20 +3,32 @@ import { useStore } from '../context/StoreContext';
 
 interface BrandLogoProps {
   variant?: 'header' | 'footer' | 'hero' | 'admin';
+  theme?: 'light' | 'dark';
   className?: string;
 }
 
 /**
- * Displays the official LA REINE logo image when provided at `siteSettings.logo_url`
- * (default `/logo-la-reine.png`), falling back to pure luxury serif typography
- * without fabricating or altering any monogram artwork.
+ * Menampilkan logo resmi LA REINE sesuai latar (terang alabaster atau gelap obsidian),
+ * menjaga keaslian monogram LR tanpa mengubah desain aslinya.
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({
   variant = 'header',
+  theme,
   className = '',
 }) => {
   const { siteSettings } = useStore();
-  const logoSrc = siteSettings.logo_url || '/logo-la-reine.png';
+  const effectiveTheme =
+    theme || (variant === 'footer' || variant === 'hero' ? 'dark' : 'light');
+
+  const customLogo =
+    siteSettings.logo_url && siteSettings.logo_url !== '/logo-la-reine.png'
+      ? siteSettings.logo_url
+      : null;
+
+  const logoSrc =
+    customLogo ||
+    (effectiveTheme === 'light' ? '/logo-la-reine-dark.png' : '/logo-la-reine.png');
+
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
 
@@ -34,12 +46,16 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       ? 'h-11'
       : 'h-11 md:h-12';
 
+  const titleColor = effectiveTheme === 'light' ? 'text-ink' : 'text-ivory';
+  const subtitleColor =
+    effectiveTheme === 'light' ? 'text-champagne-dark' : 'text-champagne';
+
   return (
     <div className={`inline-flex items-center gap-3 select-none ${className}`}>
       {!imageError && (
         <img
           src={logoSrc}
-          alt="LA REINE Official Logo"
+          alt="Logo Resmi LA REINE"
           onLoad={() => setImageLoaded(true)}
           onError={() => setImageError(true)}
           className={`${heightClass} w-auto object-contain transition-opacity duration-300 ${
@@ -48,11 +64,10 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         />
       )}
 
-      {/* Pure typographic wordmark shown alongside or when official logo file is not yet uploaded */}
       {(!imageLoaded || imageError) && (
         <div className="flex flex-col items-center leading-none text-center">
           <span
-            className={`font-serif tracking-[0.28em] text-ivory font-medium ${
+            className={`font-serif tracking-[0.28em] font-medium ${titleColor} ${
               variant === 'hero'
                 ? 'text-2xl md:text-3xl'
                 : variant === 'footer'
@@ -62,7 +77,9 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
           >
             LA REINE
           </span>
-          <span className="mt-1 text-[8px] md:text-[9px] uppercase tracking-[0.38em] text-champagne font-sans">
+          <span
+            className={`mt-1 text-[8px] md:text-[9px] uppercase tracking-[0.38em] font-sans ${subtitleColor}`}
+          >
             PREMIUM SCENTS
           </span>
         </div>

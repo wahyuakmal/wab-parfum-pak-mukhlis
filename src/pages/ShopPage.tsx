@@ -139,25 +139,25 @@ export const ShopPage: React.FC = () => {
     searchQuery.trim() !== '';
 
   return (
-    <div className="page-enter bg-obsidian min-h-screen py-16 md:py-24 px-5 md:px-10">
+    <div className="page-enter bg-alabaster min-h-screen py-16 md:py-24 px-5 md:px-10">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="border-b border-white/10 pb-10 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="border-b border-stone pb-10 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3">
-            <p className="text-[10px] uppercase tracking-[0.34em] text-champagne">
+            <p className="text-[10px] uppercase tracking-[0.34em] text-champagne-dark font-medium">
               KATALOG ATELIER
             </p>
-            <h1 className="font-serif text-4xl md:text-6xl text-ivory font-normal">
+            <h1 className="font-serif text-4xl md:text-6xl text-ink font-normal">
               {selectedCollection !== 'Semua' ? selectedCollection : 'Semua Koleksi Parfum'}
             </h1>
-            <p className="text-sm text-ivory-muted font-light max-w-xl">
+            <p className="text-sm text-ink-muted font-light max-w-xl">
               Jelajahi koleksi extrait dan eau de parfum LA REINE yang diracik dari sitrus
               segar, resin tua, dan kayu-kayuan pilihan.
             </p>
           </div>
 
           {isPreviewMode && (
-            <span className="self-start md:self-auto px-3.5 py-1.5 border border-champagne/30 text-[10px] uppercase tracking-[0.22em] text-champagne">
+            <span className="self-start md:self-auto px-3.5 py-1.5 border border-stone bg-linen text-[10px] uppercase tracking-[0.22em] text-champagne-dark font-medium">
               Katalog Pratinjau Contoh
             </span>
           )}
@@ -166,14 +166,14 @@ export const ShopPage: React.FC = () => {
         {/* Pencarian & Urutan */}
         <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-8">
           <div className="relative flex-1 max-w-md">
-            <Search className="w-4 h-4 text-ivory-subtle absolute left-4 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-ink-subtle absolute left-4 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Cari nama parfum, notes aroma, atau karakter..."
               aria-label="Cari di katalog"
-              className="w-full bg-charcoal border border-white/15 pl-11 pr-4 py-3 text-sm text-ivory placeholder:text-ivory-subtle focus:outline-none focus:border-champagne"
+              className="w-full bg-white border border-stone pl-11 pr-4 py-3 text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-champagne-dark"
             />
           </div>
 
@@ -181,16 +181,16 @@ export const ShopPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}
-              className="lg:hidden inline-flex items-center gap-2 px-4 py-3 border border-white/15 text-xs uppercase tracking-[0.2em] text-ivory"
+              className="lg:hidden inline-flex items-center gap-2 px-4 py-3 border border-stone bg-white text-xs uppercase tracking-[0.2em] text-ink"
             >
-              <SlidersHorizontal className="w-4 h-4 text-champagne" />
+              <SlidersHorizontal className="w-4 h-4 text-champagne-dark" />
               <span>Filter</span>
             </button>
 
             <div className="flex items-center gap-2">
               <label
                 htmlFor="sort-select"
-                className="text-[10px] uppercase tracking-[0.2em] text-ivory-subtle"
+                className="text-[10px] uppercase tracking-[0.2em] text-ink-subtle"
               >
                 Urutkan:
               </label>
@@ -198,7 +198,7 @@ export const ShopPage: React.FC = () => {
                 id="sort-select"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="bg-charcoal border border-white/15 px-4 py-2.5 text-xs text-ivory focus:outline-none focus:border-champagne"
+                className="bg-white border border-stone px-4 py-2.5 text-xs text-ink focus:outline-none focus:border-champagne-dark"
               >
                 <option value="featured">Terlaris &amp; Pilihan</option>
                 <option value="newest">Produk Terbaru</option>
@@ -217,8 +217,8 @@ export const ShopPage: React.FC = () => {
             }`}
           >
             {/* Filter Koleksi */}
-            <div className="space-y-3 pb-6 border-b border-white/10">
-              <h2 className="text-[10px] uppercase tracking-[0.26em] text-champagne">
+            <div className="space-y-3 pb-6 border-b border-stone">
+              <h2 className="text-[10px] uppercase tracking-[0.26em] text-champagne-dark font-medium">
                 Koleksi
               </h2>
               <div className="flex flex-col gap-2">
@@ -229,8 +229,8 @@ export const ShopPage: React.FC = () => {
                     onClick={() => setSelectedCollection(name)}
                     className={`text-left text-sm py-1 transition-colors ${
                       selectedCollection.toLowerCase() === name.toLowerCase()
-                        ? 'text-ivory font-medium'
-                        : 'text-ivory-subtle hover:text-ivory-muted'
+                        ? 'text-ink font-medium'
+                        : 'text-ink-subtle hover:text-ink'
                     }`}
                   >
                     {name}
@@ -240,8 +240,8 @@ export const ShopPage: React.FC = () => {
             </div>
 
             {/* Filter Kategori */}
-            <div className="space-y-3 pb-6 border-b border-white/10">
-              <h2 className="text-[10px] uppercase tracking-[0.26em] text-champagne">
+            <div className="space-y-3 pb-6 border-b border-stone">
+              <h2 className="text-[10px] uppercase tracking-[0.26em] text-champagne-dark font-medium">
                 Kategori
               </h2>
               <div className="flex flex-col gap-2">
@@ -252,8 +252,8 @@ export const ShopPage: React.FC = () => {
                     onClick={() => setSelectedCategory(cat)}
                     className={`text-left text-sm py-1 transition-colors ${
                       selectedCategory === cat
-                        ? 'text-ivory font-medium'
-                        : 'text-ivory-subtle hover:text-ivory-muted'
+                        ? 'text-ink font-medium'
+                        : 'text-ink-subtle hover:text-ink'
                     }`}
                   >
                     {cat}
@@ -263,8 +263,8 @@ export const ShopPage: React.FC = () => {
             </div>
 
             {/* Filter Aroma */}
-            <div className="space-y-3 pb-6 border-b border-white/10">
-              <h2 className="text-[10px] uppercase tracking-[0.26em] text-champagne">
+            <div className="space-y-3 pb-6 border-b border-stone">
+              <h2 className="text-[10px] uppercase tracking-[0.26em] text-champagne-dark font-medium">
                 Karakter Aroma
               </h2>
               <div className="flex flex-wrap gap-2">
@@ -277,8 +277,8 @@ export const ShopPage: React.FC = () => {
                       onClick={() => setSelectedAroma(aroma)}
                       className={`px-3 py-1.5 text-xs border transition-colors ${
                         active
-                          ? 'bg-ivory text-obsidian border-ivory'
-                          : 'border-white/15 text-ivory-muted hover:border-champagne/50'
+                          ? 'bg-obsidian text-ivory border-obsidian'
+                          : 'bg-white border-stone text-ink-muted hover:border-champagne-dark'
                       }`}
                     >
                       {aroma}
@@ -289,8 +289,8 @@ export const ShopPage: React.FC = () => {
             </div>
 
             {/* Filter Harga */}
-            <div className="space-y-3 pb-6 border-b border-white/10">
-              <h2 className="text-[10px] uppercase tracking-[0.26em] text-champagne">
+            <div className="space-y-3 pb-6 border-b border-stone">
+              <h2 className="text-[10px] uppercase tracking-[0.26em] text-champagne-dark font-medium">
                 Rentang Harga
               </h2>
               <div className="flex flex-col gap-2 text-sm">
@@ -306,8 +306,8 @@ export const ShopPage: React.FC = () => {
                     onClick={() => setPriceBucket(opt.id as PriceBucket)}
                     className={`text-left py-1 transition-colors ${
                       priceBucket === opt.id
-                        ? 'text-ivory font-medium'
-                        : 'text-ivory-subtle hover:text-ivory-muted'
+                        ? 'text-ink font-medium'
+                        : 'text-ink-subtle hover:text-ink'
                     }`}
                   >
                     {opt.label}
@@ -320,7 +320,7 @@ export const ShopPage: React.FC = () => {
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-champagne hover:underline"
+                className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-champagne-dark font-medium hover:underline"
               >
                 <X className="w-3.5 h-3.5" />
                 <span>Hapus Semua Filter</span>
@@ -330,20 +330,20 @@ export const ShopPage: React.FC = () => {
 
           {/* Grid Produk */}
           <div className="lg:col-span-9">
-            <div className="flex items-center justify-between mb-6 text-xs text-ivory-subtle">
+            <div className="flex items-center justify-between mb-6 text-xs text-ink-subtle">
               <span>Menampilkan {filteredProducts.length} kreasi parfum</span>
             </div>
 
             {filteredProducts.length === 0 ? (
-              <div className="border border-white/10 bg-charcoal/30 p-14 text-center space-y-4">
-                <p className="font-serif text-3xl text-ivory">Tidak ada parfum yang sesuai</p>
-                <p className="text-sm text-ivory-muted font-light">
+              <div className="border border-stone bg-linen/70 p-14 text-center space-y-4">
+                <p className="font-serif text-3xl text-ink">Tidak ada parfum yang sesuai</p>
+                <p className="text-sm text-ink-muted font-light">
                   Coba perluas pilihan aroma, rentang harga, atau kata kunci pencarian Anda.
                 </p>
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="px-7 py-3 bg-ivory text-obsidian text-[10px] uppercase tracking-[0.22em] font-medium hover:bg-champagne transition-colors"
+                  className="px-7 py-3 bg-obsidian text-ivory text-[10px] uppercase tracking-[0.22em] font-medium hover:bg-champagne-dark transition-colors"
                 >
                   Atur Ulang Filter
                 </button>

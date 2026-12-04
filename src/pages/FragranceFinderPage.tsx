@@ -162,40 +162,40 @@ export const FragranceFinderPage: React.FC = () => {
   };
 
   return (
-    <div className="page-enter bg-obsidian min-h-[85vh] py-16 md:py-24 px-5 md:px-10">
+    <div className="page-enter bg-alabaster min-h-[85vh] py-16 md:py-24 px-5 md:px-10">
       <div className="max-w-4xl mx-auto">
         <div className="text-center space-y-4 mb-14">
-          <p className="text-[10px] uppercase tracking-[0.36em] text-champagne inline-flex items-center gap-2">
+          <p className="text-[10px] uppercase tracking-[0.36em] text-champagne-dark font-medium inline-flex items-center gap-2">
             <Sparkles className="w-3.5 h-3.5" />
             <span>KONSULTASI AROMA PRIBADI</span>
           </p>
-          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-ivory font-normal">
+          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-ink font-normal">
             DISCOVER YOUR SIGNATURE SCENT
           </h1>
-          <p className="text-sm text-ivory-muted font-light max-w-xl mx-auto">
+          <p className="text-sm text-ink-muted font-light max-w-xl mx-auto">
             Jawab empat pertanyaan singkat berikut untuk menemukan komposisi parfum LA REINE
             yang paling selaras dengan kepribadian dan aktivitas Anda.
           </p>
         </div>
 
         {!completed ? (
-          <div className="bg-charcoal/50 border border-white/10 p-7 sm:p-10 md:p-12 space-y-8">
+          <div className="bg-white border border-stone p-7 sm:p-10 md:p-12 space-y-8 shadow-[0_4px_24px_rgba(20,20,20,0.03)]">
             {/* Progres */}
-            <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.26em] text-champagne">
+            <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.26em] text-champagne-dark font-medium">
               <span>Langkah {currentQuestion.step}</span>
-              <div className="w-36 h-[2px] bg-white/10 overflow-hidden">
+              <div className="w-36 h-[2px] bg-stone overflow-hidden">
                 <div
-                  className="h-full bg-champagne transition-all duration-500"
+                  className="h-full bg-champagne-dark transition-all duration-500"
                   style={{ width: `${((stepIndex + 1) / QUESTIONS.length) * 100}%` }}
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <h2 className="font-serif text-3xl md:text-4xl text-ivory font-normal">
+              <h2 className="font-serif text-3xl md:text-4xl text-ink font-normal">
                 {currentQuestion.title}
               </h2>
-              <p className="text-sm text-ivory-muted font-light">
+              <p className="text-sm text-ink-muted font-light">
                 {currentQuestion.subtitle}
               </p>
             </div>
@@ -210,29 +210,29 @@ export const FragranceFinderPage: React.FC = () => {
                     onClick={() => handleSelectOption(opt.value)}
                     className={`p-6 border text-left transition-all duration-300 group ${
                       selected
-                        ? 'bg-ivory text-obsidian border-ivory'
-                        : 'bg-obsidian/70 border-white/15 hover:border-champagne/60'
+                        ? 'bg-obsidian text-ivory border-obsidian'
+                        : 'bg-alabaster border-stone hover:border-champagne-dark'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span
                         className={`font-serif text-2xl ${
                           selected
-                            ? 'text-obsidian'
-                            : 'text-ivory group-hover:text-champagne'
+                            ? 'text-ivory'
+                            : 'text-ink group-hover:text-champagne-dark'
                         }`}
                       >
                         {opt.label}
                       </span>
                       <ArrowRight
                         className={`w-4 h-4 ${
-                          selected ? 'text-obsidian' : 'text-champagne'
+                          selected ? 'text-champagne' : 'text-champagne-dark'
                         }`}
                       />
                     </div>
                     <p
                       className={`mt-2 text-xs font-light ${
-                        selected ? 'text-obsidian/80' : 'text-ivory-muted'
+                        selected ? 'text-ivory-muted' : 'text-ink-muted'
                       }`}
                     >
                       {opt.desc}
@@ -246,7 +246,7 @@ export const FragranceFinderPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setStepIndex((i) => Math.max(0, i - 1))}
-                className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-ivory-subtle hover:text-ivory"
+                className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.22em] text-ink-subtle hover:text-ink"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Pertanyaan Sebelumnya</span>
@@ -257,8 +257,8 @@ export const FragranceFinderPage: React.FC = () => {
           <div className="space-y-10">
             {/* Rekomendasi Utama */}
             {recommendations[0] && (
-              <div className="bg-charcoal/50 border border-champagne/40 p-7 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                <div className="md:col-span-5 aspect-[4/5] bg-obsidian border border-white/10 overflow-hidden">
+              <div className="bg-white border border-champagne-dark/50 p-7 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center shadow-[0_6px_32px_rgba(20,20,20,0.05)]">
+                <div className="md:col-span-5 aspect-[4/5] bg-obsidian border border-stone overflow-hidden">
                   <img
                     src={
                       recommendations[0].product.images[0] || '/images/prod-nocturne.jpg'
@@ -269,41 +269,41 @@ export const FragranceFinderPage: React.FC = () => {
                 </div>
                 <div className="md:col-span-7 space-y-5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] uppercase tracking-[0.28em] text-champagne">
+                    <span className="text-[10px] uppercase tracking-[0.28em] text-champagne-dark font-medium">
                       Rekomendasi Utama Anda
                     </span>
-                    <span className="px-3 py-1 bg-champagne/15 border border-champagne/40 text-[10px] uppercase tracking-[0.2em] text-champagne">
+                    <span className="px-3 py-1 bg-linen border border-stone text-[10px] uppercase tracking-[0.2em] text-champagne-dark font-medium">
                       {recommendations[0].matchScore}% Sesuai
                     </span>
                   </div>
 
-                  <h2 className="font-serif text-4xl md:text-5xl text-ivory font-normal">
+                  <h2 className="font-serif text-4xl md:text-5xl text-ink font-normal">
                     {recommendations[0].product.name}
                   </h2>
-                  <p className="text-xs uppercase tracking-[0.22em] text-ivory-subtle">
+                  <p className="text-xs uppercase tracking-[0.22em] text-ink-subtle">
                     {recommendations[0].product.aroma_family} &middot;{' '}
                     {recommendations[0].product.collection}
                   </p>
-                  <p className="text-sm text-ivory-muted font-light leading-relaxed">
+                  <p className="text-sm text-ink-muted font-light leading-relaxed">
                     {recommendations[0].product.description}
                   </p>
 
-                  <div className="pt-2 text-xs text-ivory-muted space-y-1">
+                  <div className="pt-2 text-xs text-ink-muted space-y-1">
                     <p>
-                      <span className="text-champagne">Top Notes:</span>{' '}
+                      <span className="text-champagne-dark font-medium">Top Notes:</span>{' '}
                       {recommendations[0].product.fragrance_notes.top.join(', ')}
                     </p>
                     <p>
-                      <span className="text-champagne">Middle Notes:</span>{' '}
+                      <span className="text-champagne-dark font-medium">Middle Notes:</span>{' '}
                       {recommendations[0].product.fragrance_notes.middle.join(', ')}
                     </p>
                     <p>
-                      <span className="text-champagne">Base Notes:</span>{' '}
+                      <span className="text-champagne-dark font-medium">Base Notes:</span>{' '}
                       {recommendations[0].product.fragrance_notes.base.join(', ')}
                     </p>
                   </div>
 
-                  <p className="text-xl text-ivory tracking-wider pt-2">
+                  <p className="text-xl text-ink font-medium tracking-wider pt-2">
                     {formatIDR(recommendations[0].product.price)}
                   </p>
 
@@ -317,13 +317,13 @@ export const FragranceFinderPage: React.FC = () => {
                           1
                         )
                       }
-                      className="px-7 py-3.5 bg-ivory text-obsidian text-[10px] uppercase tracking-[0.24em] font-medium hover:bg-champagne transition-colors"
+                      className="px-7 py-3.5 bg-obsidian text-ivory text-[10px] uppercase tracking-[0.24em] font-medium hover:bg-champagne-dark transition-colors"
                     >
                       Tambah ke Keranjang
                     </button>
                     <Link
                       to={`/product/${recommendations[0].product.slug}`}
-                      className="px-7 py-3.5 border border-white/25 text-ivory text-[10px] uppercase tracking-[0.24em] hover:border-champagne hover:text-champagne transition-colors"
+                      className="px-7 py-3.5 border border-ink text-ink text-[10px] uppercase tracking-[0.24em] hover:bg-linen transition-colors"
                     >
                       Lihat Detail Lengkap
                     </Link>
@@ -335,14 +335,14 @@ export const FragranceFinderPage: React.FC = () => {
             {/* Alternatif Rekomendasi */}
             {recommendations.length > 1 && (
               <div className="space-y-5">
-                <h3 className="text-[11px] uppercase tracking-[0.28em] text-ivory-subtle">
+                <h3 className="text-[11px] uppercase tracking-[0.28em] text-ink-subtle">
                   Alternatif Pelengkap Lainnya
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {recommendations.slice(1).map(({ product, matchScore }) => (
                     <div
                       key={product.id}
-                      className="flex gap-5 p-5 border border-white/10 bg-charcoal/40"
+                      className="flex gap-5 p-5 border border-stone bg-white"
                     >
                       <img
                         src={product.images[0] || '/images/prod-nocturne.jpg'}
@@ -352,31 +352,31 @@ export const FragranceFinderPage: React.FC = () => {
                       <div className="flex-1 flex flex-col justify-between">
                         <div>
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[10px] uppercase tracking-[0.2em] text-champagne">
+                            <span className="text-[10px] uppercase tracking-[0.2em] text-champagne-dark font-medium">
                               {product.aroma_family}
                             </span>
-                            <span className="text-[10px] text-ivory-subtle">
+                            <span className="text-[10px] text-ink-subtle">
                               {matchScore}% Sesuai
                             </span>
                           </div>
-                          <h4 className="font-serif text-2xl text-ivory mt-1">
+                          <h4 className="font-serif text-2xl text-ink mt-1">
                             {product.name}
                           </h4>
-                          <p className="text-xs text-ivory-muted mt-1">
+                          <p className="text-xs text-ink-muted font-medium mt-1">
                             {formatIDR(product.price)}
                           </p>
                         </div>
                         <div className="flex gap-3 mt-3">
                           <Link
                             to={`/product/${product.slug}`}
-                            className="text-[10px] uppercase tracking-[0.2em] text-champagne hover:underline"
+                            className="text-[10px] uppercase tracking-[0.2em] text-champagne-dark font-medium hover:underline"
                           >
                             Lihat Detail
                           </Link>
                           <button
                             type="button"
                             onClick={() => addToCart(product, product.size, 1)}
-                            className="text-[10px] uppercase tracking-[0.2em] text-ivory hover:text-champagne"
+                            className="text-[10px] uppercase tracking-[0.2em] text-ink hover:text-champagne-dark"
                           >
                             Tambah ke Keranjang
                           </button>
@@ -392,7 +392,7 @@ export const FragranceFinderPage: React.FC = () => {
               <button
                 type="button"
                 onClick={resetQuiz}
-                className="inline-flex items-center gap-2 px-6 py-3 border border-white/20 text-[10px] uppercase tracking-[0.24em] text-ivory-muted hover:text-ivory hover:border-champagne transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 border border-stone bg-white text-[10px] uppercase tracking-[0.24em] text-ink-muted hover:text-ink hover:border-champagne-dark transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Ulangi Konsultasi Aroma</span>

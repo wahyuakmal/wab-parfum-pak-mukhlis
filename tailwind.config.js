@@ -3,19 +3,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: '#0A0A0A',
-        charcoal: '#121212',
-        graphite: '#1B1B1B',
+        obsidian: '#141414',
+        charcoal: '#1E1C19',
+        alabaster: '#FAF8F4',
+        linen: '#F2EDE3',
+        stone: '#E2DACB',
+        ink: {
+          DEFAULT: '#161513',
+          muted: '#575148',
+          subtle: '#847C70',
+        },
         champagne: {
           DEFAULT: '#C8A96A',
           light: '#DFC58E',
-          dark: '#9E8047',
-          muted: 'rgba(200, 169, 106, 0.25)',
+          dark: '#9E7D3E',
+          muted: 'rgba(158, 125, 62, 0.22)',
         },
         ivory: {
-          DEFAULT: '#F4EFE6',
-          muted: '#C8C0B4',
-          subtle: '#8A8378',
+          DEFAULT: '#FAF8F4',
+          muted: '#D7CFC2',
+          subtle: '#A2998C',
         },
       },
       fontFamily: {

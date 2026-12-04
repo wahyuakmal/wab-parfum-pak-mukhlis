@@ -50,16 +50,16 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="page-enter">
-      {/* C. HERO SECTION */}
-      <section className="relative min-h-[88vh] flex items-end md:items-center overflow-hidden bg-obsidian">
+      {/* C. HERO SECTION (Editorial dark focal banner) */}
+      <section className="relative min-h-[86vh] flex items-end md:items-center overflow-hidden bg-obsidian">
         <div className="absolute inset-0">
           <img
             src={siteSettings.hero_image_url || '/images/hero-flacon.jpg'}
             alt="Botol Parfum Obsidian Signature LA REINE"
-            className="w-full h-full object-cover object-center scale-[1.03] opacity-75"
+            className="w-full h-full object-cover object-center scale-[1.03] opacity-80"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/75 to-obsidian/30" />
-          <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/55" />
+          <div className="absolute inset-0 bg-gradient-to-r from-obsidian/92 via-obsidian/70 to-obsidian/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-obsidian/40" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto w-full px-5 md:px-10 py-20 md:py-28">
@@ -77,14 +77,14 @@ export const HomePage: React.FC = () => {
             <div className="pt-4 flex flex-wrap items-center gap-4">
               <Link
                 to="/shop"
-                className="inline-flex items-center gap-3 px-8 py-4 bg-ivory text-obsidian text-[11px] uppercase tracking-[0.26em] font-medium hover:bg-champagne transition-colors duration-300"
+                className="inline-flex items-center gap-3 px-8 py-4 bg-alabaster text-ink text-[11px] uppercase tracking-[0.26em] font-medium hover:bg-champagne hover:text-obsidian transition-colors duration-300"
               >
                 <span>{siteSettings.hero_cta_text || 'JELAJAHI KOLEKSI'}</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/fragrance-finder"
-                className="inline-flex items-center gap-2.5 px-7 py-4 border border-white/25 text-ivory text-[11px] uppercase tracking-[0.24em] hover:border-champagne hover:text-champagne transition-colors duration-300"
+                className="inline-flex items-center gap-2.5 px-7 py-4 border border-ivory/35 text-ivory text-[11px] uppercase tracking-[0.24em] hover:border-champagne hover:text-champagne transition-colors duration-300"
               >
                 <Sparkles className="w-3.5 h-3.5 text-champagne" />
                 <span>Temukan Aroma Anda</span>
@@ -100,13 +100,11 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <div className="gold-hairline" />
-
-      {/* D. PENGENALAN BRAND */}
-      <section className="py-24 md:py-32 px-5 md:px-10 bg-obsidian">
+      {/* D. PENGENALAN BRAND (Airy Alabaster Gallery) */}
+      <section className="py-24 md:py-32 px-5 md:px-10 bg-alabaster">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <Reveal className="lg:col-span-6">
-            <div className="relative aspect-[4/5] overflow-hidden border border-white/10 bg-charcoal">
+            <div className="relative aspect-[4/5] overflow-hidden border border-stone bg-linen">
               <img
                 src={siteSettings.brand_intro_image_url || '/images/brand-intro.jpg'}
                 alt="Atelier Botani dan Kristal Asap LA REINE"
@@ -117,31 +115,31 @@ export const HomePage: React.FC = () => {
           </Reveal>
 
           <Reveal delayMs={120} className="lg:col-span-6 space-y-7">
-            <p className="text-[10px] uppercase tracking-[0.34em] text-champagne">
+            <p className="text-[10px] uppercase tracking-[0.34em] text-champagne-dark font-medium">
               RUMAH PARFUM
             </p>
-            <h2 className="font-serif text-3xl sm:text-5xl leading-[1.12] text-ivory font-normal">
+            <h2 className="font-serif text-3xl sm:text-5xl leading-[1.12] text-ink font-normal">
               {siteSettings.brand_intro_title}
             </h2>
-            <p className="text-sm md:text-base text-ivory-muted leading-loose font-light">
+            <p className="text-sm md:text-base text-ink-muted leading-loose font-light">
               {siteSettings.brand_intro_body}
             </p>
-            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-white/10">
+            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-stone">
               <div>
-                <p className="font-serif text-2xl md:text-3xl text-champagne">30%</p>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-ivory-subtle">
+                <p className="font-serif text-2xl md:text-3xl text-champagne-dark">30%</p>
+                <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-ink-subtle">
                   Rasio Minyak Extrait
                 </p>
               </div>
               <div>
-                <p className="font-serif text-2xl md:text-3xl text-champagne">90 Hari</p>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-ivory-subtle">
+                <p className="font-serif text-2xl md:text-3xl text-champagne-dark">90 Hari</p>
+                <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-ink-subtle">
                   Maserasi Perlahan
                 </p>
               </div>
               <div>
-                <p className="font-serif text-2xl md:text-3xl text-champagne">12 Jam+</p>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-ivory-subtle">
+                <p className="font-serif text-2xl md:text-3xl text-champagne-dark">12 Jam+</p>
+                <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-ink-subtle">
                   Ketahanan di Kulit
                 </p>
               </div>
@@ -149,7 +147,7 @@ export const HomePage: React.FC = () => {
             <div className="pt-2">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.26em] text-ivory hover:text-champagne transition-colors"
+                className="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.26em] text-ink hover:text-champagne-dark transition-colors font-medium"
               >
                 <span>Baca Kisah Kami</span>
                 <ArrowRight className="w-4 h-4" />
@@ -159,21 +157,21 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* E. PRODUK TERLARIS */}
-      <section className="py-24 px-5 md:px-10 bg-charcoal/40 border-y border-white/5">
+      {/* E. PRODUK TERLARIS (Soft Warm Oat-Linen Band) */}
+      <section className="py-24 px-5 md:px-10 bg-linen border-y border-stone">
         <div className="max-w-7xl mx-auto">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="space-y-3">
-              <p className="text-[10px] uppercase tracking-[0.34em] text-champagne">
+              <p className="text-[10px] uppercase tracking-[0.34em] text-champagne-dark font-medium">
                 KREASI IKONIK
               </p>
-              <h2 className="font-serif text-3xl md:text-5xl text-ivory font-normal">
+              <h2 className="font-serif text-3xl md:text-5xl text-ink font-normal">
                 Produk Terlaris
               </h2>
             </div>
             <Link
               to="/shop"
-              className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.24em] text-ivory-muted hover:text-champagne transition-colors"
+              className="inline-flex items-center gap-2.5 text-[11px] uppercase tracking-[0.24em] text-ink-muted hover:text-ink transition-colors"
             >
               <span>Lihat Semua Katalog</span>
               <ArrowRight className="w-4 h-4" />
@@ -191,16 +189,16 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* F. BELANJA BERDASARKAN KOLEKSI */}
-      <section id="collections" className="py-24 md:py-32 px-5 md:px-10 bg-obsidian">
+      <section id="collections" className="py-24 md:py-32 px-5 md:px-10 bg-alabaster">
         <div className="max-w-7xl mx-auto">
           <Reveal className="text-center max-w-2xl mx-auto space-y-4 mb-16">
-            <p className="text-[10px] uppercase tracking-[0.34em] text-champagne">
+            <p className="text-[10px] uppercase tracking-[0.34em] text-champagne-dark font-medium">
               KURASI KOLEKSI
             </p>
-            <h2 className="font-serif text-3xl md:text-5xl text-ivory font-normal">
+            <h2 className="font-serif text-3xl md:text-5xl text-ink font-normal">
               Belanja Berdasarkan Koleksi
             </h2>
-            <p className="text-sm text-ivory-muted font-light leading-relaxed">
+            <p className="text-sm text-ink-muted font-light leading-relaxed">
               Lima teritori aroma yang diracik untuk mencerminkan karakter, pembawaan, dan
               momen Anda.
             </p>
@@ -215,15 +213,15 @@ export const HomePage: React.FC = () => {
               >
                 <Link
                   to={`/shop?collection=${encodeURIComponent(col.name)}`}
-                  className="group relative block overflow-hidden border border-white/10 hover:border-champagne/40 bg-charcoal h-[400px] md:h-[440px]"
+                  className="group relative block overflow-hidden border border-stone hover:border-champagne-dark bg-obsidian h-[400px] md:h-[440px]"
                 >
                   <img
                     src={col.image_url}
                     alt={col.name}
                     loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-1000 ease-luxury group-hover:scale-105 opacity-80"
+                    className="w-full h-full object-cover transition-transform duration-1000 ease-luxury group-hover:scale-105 opacity-85"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/40 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-7 md:p-8 flex items-end justify-between gap-4">
                     <div>
                       <p className="text-[10px] uppercase tracking-[0.26em] text-champagne mb-2">
@@ -236,7 +234,7 @@ export const HomePage: React.FC = () => {
                         {col.description}
                       </p>
                     </div>
-                    <span className="w-10 h-10 rounded-full border border-white/25 group-hover:border-champagne flex items-center justify-center shrink-0 text-ivory group-hover:text-champagne transition-colors">
+                    <span className="w-10 h-10 rounded-full border border-ivory/35 group-hover:border-champagne flex items-center justify-center shrink-0 text-ivory group-hover:text-champagne transition-colors">
                       <ArrowRight className="w-4 h-4" />
                     </span>
                   </div>
@@ -248,24 +246,24 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* G. EKSPLORASI KARAKTER AROMA */}
-      <section className="py-24 px-5 md:px-10 bg-charcoal/50 border-y border-white/10">
+      <section className="py-24 px-5 md:px-10 bg-linen border-y border-stone">
         <div className="max-w-7xl mx-auto">
           <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <div className="space-y-3 max-w-xl">
-              <p className="text-[10px] uppercase tracking-[0.34em] text-champagne">
+              <p className="text-[10px] uppercase tracking-[0.34em] text-champagne-dark font-medium">
                 ARSITEKTUR OLFAKTORI
               </p>
-              <h2 className="font-serif text-3xl md:text-5xl text-ivory font-normal">
+              <h2 className="font-serif text-3xl md:text-5xl text-ink font-normal">
                 Pengalaman Aroma
               </h2>
-              <p className="text-sm text-ivory-muted font-light leading-relaxed">
+              <p className="text-sm text-ink-muted font-light leading-relaxed">
                 Pilih keluarga aroma di bawah ini untuk mengenali bahan baku, suasana pemakaian,
                 serta kreasi LA REINE yang sesuai.
               </p>
             </div>
             <Link
               to="/fragrance-finder"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 border border-champagne/40 text-[10px] uppercase tracking-[0.24em] text-champagne hover:bg-champagne hover:text-obsidian transition-colors self-start lg:self-auto"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 border border-ink text-[10px] uppercase tracking-[0.24em] text-ink hover:bg-obsidian hover:text-ivory transition-colors self-start lg:self-auto font-medium"
             >
               <span>Mulai Kuis Aroma Interaktif</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -283,13 +281,13 @@ export const HomePage: React.FC = () => {
                   onClick={() => setSelectedAroma(profile.family)}
                   className={`py-4 px-4 border text-left transition-all duration-300 ${
                     active
-                      ? 'bg-ivory text-obsidian border-ivory'
-                      : 'bg-obsidian/70 text-ivory-muted border-white/10 hover:border-champagne/50 hover:text-ivory'
+                      ? 'bg-obsidian text-ivory border-obsidian'
+                      : 'bg-white text-ink-muted border-stone hover:border-champagne-dark hover:text-ink'
                   }`}
                 >
                   <span
                     className={`block text-[9px] uppercase tracking-[0.22em] mb-1 ${
-                      active ? 'text-obsidian/70' : 'text-champagne'
+                      active ? 'text-champagne' : 'text-champagne-dark'
                     }`}
                   >
                     Keluarga
@@ -301,30 +299,30 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Panel Profil Aroma Aktif */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-obsidian border border-white/10 p-7 md:p-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white border border-stone p-7 md:p-10 shadow-[0_4px_24px_rgba(20,20,20,0.03)]">
             <div className="lg:col-span-6 space-y-6 flex flex-col justify-between">
               <div className="space-y-4">
-                <p className="text-[10px] uppercase tracking-[0.28em] text-champagne">
+                <p className="text-[10px] uppercase tracking-[0.28em] text-champagne-dark font-medium">
                   {activeAromaProfile.tagline}
                 </p>
-                <h3 className="font-serif text-3xl md:text-4xl text-ivory">
+                <h3 className="font-serif text-3xl md:text-4xl text-ink">
                   Karakter {activeAromaProfile.labelId}
                 </h3>
-                <p className="text-sm text-ivory-muted leading-relaxed font-light">
+                <p className="text-sm text-ink-muted leading-relaxed font-light">
                   {activeAromaProfile.description}
                 </p>
               </div>
 
-              <div className="space-y-4 pt-6 border-t border-white/10">
+              <div className="space-y-4 pt-6 border-t border-stone">
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.22em] text-ivory-subtle mb-2.5">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-ink-subtle mb-2.5">
                     Bahan Baku Utama
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {activeAromaProfile.keyNotes.map((note) => (
                       <span
                         key={note}
-                        className="px-3 py-1.5 border border-white/15 text-xs text-ivory font-light"
+                        className="px-3 py-1.5 border border-stone bg-alabaster text-xs text-ink font-light"
                       >
                         {note}
                       </span>
@@ -332,22 +330,22 @@ export const HomePage: React.FC = () => {
                   </div>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.22em] text-ivory-subtle mb-1">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-ink-subtle mb-1">
                     Rekomendasi Momen
                   </p>
-                  <p className="text-xs text-ivory-muted">{activeAromaProfile.mood}</p>
+                  <p className="text-xs text-ink-muted">{activeAromaProfile.mood}</p>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-white/10 pt-6 lg:pt-0 lg:pl-8">
+            <div className="lg:col-span-6 border-t lg:border-t-0 lg:border-l border-stone pt-6 lg:pt-0 lg:pl-8">
               <div className="flex items-center justify-between mb-5">
-                <p className="text-[10px] uppercase tracking-[0.24em] text-ivory-subtle">
+                <p className="text-[10px] uppercase tracking-[0.24em] text-ink-subtle">
                   Pilihan LA REINE {activeAromaProfile.family}
                 </p>
                 <Link
                   to={`/shop?aroma=${encodeURIComponent(activeAromaProfile.family)}`}
-                  className="text-[10px] uppercase tracking-[0.2em] text-champagne hover:underline"
+                  className="text-[10px] uppercase tracking-[0.2em] text-champagne-dark font-medium hover:underline"
                 >
                   Filter di Katalog
                 </Link>
@@ -359,7 +357,7 @@ export const HomePage: React.FC = () => {
                     <Link
                       key={item.id}
                       to={`/product/${item.slug}`}
-                      className="flex items-center gap-4 p-3.5 border border-white/10 hover:border-champagne/40 bg-charcoal/40 transition-colors"
+                      className="flex items-center gap-4 p-3.5 border border-stone hover:border-champagne-dark bg-alabaster transition-colors"
                     >
                       <img
                         src={item.images[0] || '/images/prod-nocturne.jpg'}
@@ -367,15 +365,17 @@ export const HomePage: React.FC = () => {
                         className="w-16 h-20 object-cover bg-obsidian shrink-0"
                       />
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-serif text-xl text-ivory truncate">{item.name}</h4>
-                        <p className="text-xs text-ivory-muted truncate">{item.subtitle}</p>
-                        <p className="text-xs text-champagne mt-1.5">{formatIDR(item.price)}</p>
+                        <h4 className="font-serif text-xl text-ink truncate">{item.name}</h4>
+                        <p className="text-xs text-ink-muted truncate">{item.subtitle}</p>
+                        <p className="text-xs text-champagne-dark font-medium mt-1.5">
+                          {formatIDR(item.price)}
+                        </p>
                       </div>
-                      <ArrowRight className="w-4 h-4 text-ivory-subtle shrink-0" />
+                      <ArrowRight className="w-4 h-4 text-ink-subtle shrink-0" />
                     </Link>
                   ))
                 ) : (
-                  <p className="text-sm text-ivory-muted py-6">
+                  <p className="text-sm text-ink-muted py-6">
                     Jelajahi katalog lengkap kami untuk rilisan musiman dalam kategori aroma ini.
                   </p>
                 )}
@@ -386,22 +386,22 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* H. KOLEKSI PILIHAN */}
-      <section className="py-24 md:py-32 px-5 md:px-10 bg-obsidian">
+      <section className="py-24 md:py-32 px-5 md:px-10 bg-alabaster">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <Reveal className="lg:col-span-5 space-y-6 order-2 lg:order-1">
-            <p className="text-[10px] uppercase tracking-[0.34em] text-champagne">
+            <p className="text-[10px] uppercase tracking-[0.34em] text-champagne-dark font-medium">
               EDISI UNGGULAN
             </p>
-            <h2 className="font-serif text-3xl md:text-5xl text-ivory leading-[1.1] font-normal">
+            <h2 className="font-serif text-3xl md:text-5xl text-ink leading-[1.1] font-normal">
               {siteSettings.featured_collection_title}
             </h2>
-            <p className="text-sm md:text-base text-ivory-muted leading-loose font-light">
+            <p className="text-sm md:text-base text-ink-muted leading-loose font-light">
               {siteSettings.featured_collection_description}
             </p>
             <div className="pt-3">
               <Link
                 to={`/shop?collection=${encodeURIComponent('Signature Collection')}`}
-                className="inline-flex items-center gap-3 px-8 py-4 bg-champagne text-obsidian text-[11px] uppercase tracking-[0.26em] font-medium hover:bg-champagne-light transition-colors"
+                className="inline-flex items-center gap-3 px-8 py-4 bg-obsidian text-ivory text-[11px] uppercase tracking-[0.26em] font-medium hover:bg-champagne-dark transition-colors"
               >
                 <span>Jelajahi Koleksi</span>
                 <ArrowRight className="w-4 h-4" />
@@ -410,7 +410,7 @@ export const HomePage: React.FC = () => {
           </Reveal>
 
           <Reveal delayMs={120} className="lg:col-span-7 order-1 lg:order-2">
-            <div className="relative aspect-[16/11] overflow-hidden border border-white/10 bg-charcoal">
+            <div className="relative aspect-[16/11] overflow-hidden border border-stone bg-linen">
               <img
                 src={
                   siteSettings.featured_collection_image_url ||
@@ -426,31 +426,31 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* I. FILOSOFI BRAND */}
-      <section className="py-24 md:py-32 px-5 md:px-10 bg-charcoal/40 border-y border-white/10">
+      <section className="py-24 md:py-32 px-5 md:px-10 bg-linen border-y border-stone">
         <Reveal className="max-w-3xl mx-auto text-center space-y-7">
-          <p className="text-[10px] uppercase tracking-[0.38em] text-champagne">
+          <p className="text-[10px] uppercase tracking-[0.38em] text-champagne-dark font-medium">
             FILOSOFI BRAND
           </p>
-          <h2 className="font-serif text-3xl sm:text-5xl text-ivory font-normal italic">
+          <h2 className="font-serif text-3xl sm:text-5xl text-ink font-normal italic">
             &ldquo;{siteSettings.philosophy_title}&rdquo;
           </h2>
-          <div className="w-16 h-[1px] bg-champagne/60 mx-auto" />
-          <p className="text-sm md:text-base text-ivory-muted leading-loose font-light">
+          <div className="w-16 h-[1px] bg-champagne-dark/60 mx-auto" />
+          <p className="text-sm md:text-base text-ink-muted leading-loose font-light">
             {siteSettings.philosophy_body}
           </p>
         </Reveal>
       </section>
 
       {/* J. NEWSLETTER */}
-      <section className="py-24 px-5 md:px-10 bg-obsidian">
+      <section className="py-24 px-5 md:px-10 bg-alabaster">
         <Reveal className="max-w-2xl mx-auto text-center space-y-6">
-          <p className="text-[10px] uppercase tracking-[0.34em] text-champagne">
+          <p className="text-[10px] uppercase tracking-[0.34em] text-champagne-dark font-medium">
             UNDANGAN EKSKLUSIF
           </p>
-          <h2 className="font-serif text-3xl md:text-5xl text-ivory font-normal">
+          <h2 className="font-serif text-3xl md:text-5xl text-ink font-normal">
             Bergabunglah dengan Dunia LA REINE
           </h2>
-          <p className="text-sm text-ivory-muted font-light leading-relaxed">
+          <p className="text-sm text-ink-muted font-light leading-relaxed">
             Dapatkan undangan perilisan edisi terbatas, catatan studi botani musiman, serta
             kabar terbaru dari atelier kami.
           </p>
@@ -466,12 +466,12 @@ export const HomePage: React.FC = () => {
               onChange={(e) => setNewsletterEmail(e.target.value)}
               placeholder="Masukkan alamat email Anda"
               aria-label="Alamat email untuk newsletter LA REINE"
-              className="flex-1 bg-charcoal border border-white/15 px-5 py-3.5 text-sm text-ivory placeholder:text-ivory-subtle focus:outline-none focus:border-champagne transition-colors"
+              className="flex-1 bg-white border border-stone px-5 py-3.5 text-sm text-ink placeholder:text-ink-subtle focus:outline-none focus:border-champagne-dark transition-colors"
             />
             <button
               type="submit"
               disabled={newsletterStatus.type === 'loading'}
-              className="px-8 py-3.5 bg-ivory text-obsidian text-[11px] uppercase tracking-[0.24em] font-medium hover:bg-champagne transition-colors disabled:opacity-60"
+              className="px-8 py-3.5 bg-obsidian text-ivory text-[11px] uppercase tracking-[0.24em] font-medium hover:bg-champagne-dark transition-colors disabled:opacity-60"
             >
               {newsletterStatus.type === 'loading' ? 'Mendaftar...' : 'Subscribe'}
             </button>
@@ -480,7 +480,7 @@ export const HomePage: React.FC = () => {
           {newsletterStatus.message && (
             <p
               className={`text-xs tracking-wide ${
-                newsletterStatus.type === 'error' ? 'text-red-400' : 'text-champagne'
+                newsletterStatus.type === 'error' ? 'text-red-600' : 'text-champagne-dark font-medium'
               }`}
             >
               {newsletterStatus.message}

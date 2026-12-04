@@ -35,8 +35,8 @@ export const Navbar: React.FC = () => {
       <header
         className={`sticky top-0 z-40 transition-all duration-500 ease-luxury ${
           scrolled
-            ? 'bg-obsidian/92 backdrop-blur-md border-b border-white/10 py-3.5'
-            : 'bg-obsidian/80 backdrop-blur-sm border-b border-white/5 py-4'
+            ? 'bg-alabaster/95 backdrop-blur-md border-b border-stone py-3 shadow-[0_4px_24px_rgba(20,20,20,0.04)]'
+            : 'bg-alabaster/90 backdrop-blur-sm border-b border-stone/70 py-3.5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-5 md:px-10 flex items-center justify-between gap-4">
@@ -46,7 +46,7 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Buka menu navigasi"
-              className="p-1.5 text-ivory hover:text-champagne transition-colors"
+              className="p-1.5 text-ink hover:text-champagne-dark transition-colors"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -61,8 +61,8 @@ export const Navbar: React.FC = () => {
                 className={({ isActive }) =>
                   `text-[11px] uppercase tracking-[0.22em] transition-colors duration-300 ${
                     isActive && !item.to.includes('#')
-                      ? 'text-champagne'
-                      : 'text-ivory-muted hover:text-ivory'
+                      ? 'text-champagne-dark font-medium'
+                      : 'text-ink-muted hover:text-ink'
                   }`
                 }
               >
@@ -77,7 +77,7 @@ export const Navbar: React.FC = () => {
             aria-label="Beranda LA REINE"
             className="flex items-center justify-center shrink-0"
           >
-            <BrandLogo variant="header" />
+            <BrandLogo variant="header" theme="light" />
           </Link>
 
           {/* Menu Desktop Kanan + Ikon */}
@@ -92,7 +92,9 @@ export const Navbar: React.FC = () => {
                   to={item.to}
                   className={({ isActive }) =>
                     `text-[11px] uppercase tracking-[0.22em] transition-colors duration-300 ${
-                      isActive ? 'text-champagne' : 'text-ivory-muted hover:text-ivory'
+                      isActive
+                        ? 'text-champagne-dark font-medium'
+                        : 'text-ink-muted hover:text-ink'
                     }`
                   }
                 >
@@ -105,7 +107,7 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={() => setIsSearchOpen(true)}
               aria-label="Cari parfum"
-              className="p-1.5 text-ivory-muted hover:text-champagne transition-colors"
+              className="p-1.5 text-ink-muted hover:text-ink transition-colors"
             >
               <Search className="w-[18px] h-[18px]" strokeWidth={1.5} />
             </button>
@@ -113,7 +115,7 @@ export const Navbar: React.FC = () => {
             <Link
               to="/admin"
               aria-label="Akun & Admin"
-              className="p-1.5 text-ivory-muted hover:text-champagne transition-colors"
+              className="p-1.5 text-ink-muted hover:text-ink transition-colors"
             >
               <User className="w-[18px] h-[18px]" strokeWidth={1.5} />
             </Link>
@@ -122,11 +124,11 @@ export const Navbar: React.FC = () => {
               type="button"
               onClick={() => setIsCartOpen(true)}
               aria-label="Buka tas belanja"
-              className="relative p-1.5 text-ivory-muted hover:text-champagne transition-colors"
+              className="relative p-1.5 text-ink-muted hover:text-ink transition-colors"
             >
               <ShoppingBag className="w-[18px] h-[18px]" strokeWidth={1.5} />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-champagne text-obsidian text-[9px] font-semibold flex items-center justify-center">
+                <span className="absolute -top-1 -right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-obsidian text-ivory text-[9px] font-semibold flex items-center justify-center">
                   {cartCount}
                 </span>
               )}
@@ -139,18 +141,18 @@ export const Navbar: React.FC = () => {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-obsidian/55 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="relative z-10 w-80 max-w-[85vw] bg-obsidian border-r border-white/10 h-full flex flex-col justify-between p-7">
+          <div className="relative z-10 w-80 max-w-[85vw] bg-alabaster border-r border-stone h-full flex flex-col justify-between p-7">
             <div>
-              <div className="flex items-center justify-between pb-6 border-b border-white/10">
-                <BrandLogo variant="header" />
+              <div className="flex items-center justify-between pb-6 border-b border-stone">
+                <BrandLogo variant="header" theme="light" />
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
                   aria-label="Tutup menu navigasi"
-                  className="p-1 text-ivory-muted hover:text-ivory"
+                  className="p-1 text-ink-muted hover:text-ink"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -161,7 +163,7 @@ export const Navbar: React.FC = () => {
                     key={item.to}
                     to={item.to}
                     onClick={() => setMobileOpen(false)}
-                    className="font-serif text-2xl tracking-wide text-ivory hover:text-champagne transition-colors"
+                    className="font-serif text-2xl tracking-wide text-ink hover:text-champagne-dark transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -169,22 +171,22 @@ export const Navbar: React.FC = () => {
                 <Link
                   to="/cart"
                   onClick={() => setMobileOpen(false)}
-                  className="font-serif text-2xl tracking-wide text-ivory hover:text-champagne transition-colors"
+                  className="font-serif text-2xl tracking-wide text-ink hover:text-champagne-dark transition-colors"
                 >
                   Tas Belanja ({cartCount})
                 </Link>
               </nav>
             </div>
 
-            <div className="pt-6 border-t border-white/10 space-y-3">
+            <div className="pt-6 border-t border-stone space-y-3">
               <Link
                 to="/admin"
                 onClick={() => setMobileOpen(false)}
-                className="block text-[11px] uppercase tracking-[0.22em] text-champagne"
+                className="block text-[11px] uppercase tracking-[0.22em] text-champagne-dark font-medium"
               >
                 Portal Admin
               </Link>
-              <p className="text-[10px] uppercase tracking-[0.28em] text-ivory-subtle">
+              <p className="text-[10px] uppercase tracking-[0.28em] text-ink-subtle">
                 SCENT THAT DEFINES YOU.
               </p>
             </div>

@@ -17,7 +17,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
   return (
     <article
-      className="group flex flex-col bg-charcoal/50 border border-white/10 hover:border-champagne/40 transition-colors duration-500"
+      className="group flex flex-col bg-white border border-stone hover:border-champagne-dark/60 transition-all duration-500 shadow-[0_2px_16px_rgba(20,20,20,0.03)]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -36,12 +36,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         {/* Badge */}
         <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-2">
           {product.is_best_seller && (
-            <span className="bg-obsidian/85 backdrop-blur-sm border border-champagne/40 px-2.5 py-1 text-[9px] uppercase tracking-[0.22em] text-champagne">
+            <span className="bg-alabaster/95 backdrop-blur-sm border border-stone px-2.5 py-1 text-[9px] uppercase tracking-[0.22em] text-ink font-medium">
               Best Seller
             </span>
           )}
           {product.is_new_arrival && (
-            <span className="bg-ivory text-obsidian px-2.5 py-1 text-[9px] uppercase tracking-[0.22em] font-medium">
+            <span className="bg-obsidian text-ivory px-2.5 py-1 text-[9px] uppercase tracking-[0.22em] font-medium">
               New Arrival
             </span>
           )}
@@ -49,7 +49,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
         {product.stock <= 0 && (
           <div className="absolute inset-0 bg-obsidian/65 flex items-center justify-center">
-            <span className="border border-white/30 px-4 py-1.5 text-[10px] uppercase tracking-[0.25em] text-ivory">
+            <span className="border border-ivory/40 px-4 py-1.5 text-[10px] uppercase tracking-[0.25em] text-ivory">
               Stok Habis
             </span>
           </div>
@@ -59,29 +59,29 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       {/* Detail Kartu */}
       <div className="p-5 md:p-6 flex-1 flex flex-col justify-between gap-5">
         <div>
-          <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.22em] text-champagne mb-2">
+          <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-[0.22em] text-champagne-dark mb-2 font-medium">
             <span>{product.aroma_family}</span>
-            <span className="text-ivory-subtle">{product.size}</span>
+            <span className="text-ink-subtle font-normal">{product.size}</span>
           </div>
           <Link to={`/product/${product.slug}`}>
-            <h3 className="font-serif text-xl md:text-2xl tracking-wide text-ivory group-hover:text-champagne transition-colors">
+            <h3 className="font-serif text-xl md:text-2xl tracking-wide text-ink group-hover:text-champagne-dark transition-colors">
               {product.name}
             </h3>
           </Link>
           {product.subtitle && (
-            <p className="mt-1 text-xs text-ivory-muted font-light line-clamp-1">
+            <p className="mt-1 text-xs text-ink-muted font-light line-clamp-1">
               {product.subtitle}
             </p>
           )}
-          <p className="mt-3 text-sm tracking-wider text-ivory font-light">
+          <p className="mt-3 text-sm tracking-wider text-ink font-medium">
             {formatIDR(product.price)}
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-white/10">
+        <div className="grid grid-cols-2 gap-2.5 pt-3 border-t border-stone/80">
           <Link
             to={`/product/${product.slug}`}
-            className="text-center py-2.5 px-3 border border-white/20 text-[10px] uppercase tracking-[0.2em] text-ivory-muted hover:border-ivory hover:text-ivory transition-colors"
+            className="text-center py-2.5 px-3 border border-stone text-[10px] uppercase tracking-[0.2em] text-ink-muted hover:border-ink hover:text-ink transition-colors"
           >
             Lihat Detail
           </Link>
@@ -89,7 +89,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             type="button"
             disabled={product.stock <= 0}
             onClick={() => addToCart(product, product.size, 1)}
-            className="py-2.5 px-3 bg-ivory text-obsidian text-[10px] uppercase tracking-[0.2em] font-medium hover:bg-champagne transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="py-2.5 px-3 bg-obsidian text-ivory text-[10px] uppercase tracking-[0.2em] font-medium hover:bg-champagne-dark transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             Beli Sekarang
           </button>

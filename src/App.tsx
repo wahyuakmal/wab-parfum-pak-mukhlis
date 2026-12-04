@@ -48,7 +48,7 @@ export function App() {
         <StoreProvider>
           <ScrollAndHashHandler />
           <LoadingScreen />
-          <div className="min-h-screen flex flex-col bg-obsidian text-ivory">
+          <div className="min-h-screen flex flex-col bg-alabaster text-ink">
             <AnnouncementBar />
             <Navbar />
             <main className="flex-1">

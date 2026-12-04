@@ -101,7 +101,7 @@ export const AdminDashboardPage: React.FC = () => {
 
   if (isLoadingAuth || (!isAdmin && !isPreviewSandboxAdmin)) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center bg-obsidian text-ivory-muted text-xs uppercase tracking-[0.26em]">
+      <div className="min-h-[70vh] flex items-center justify-center bg-alabaster text-ink-muted text-xs uppercase tracking-[0.26em]">
         Memverifikasi akses admin...
       </div>
     );
@@ -235,10 +235,10 @@ export const AdminDashboardPage: React.FC = () => {
           middle: splitCsv(formState.middleNotes),
           base: splitCsv(formState.baseNotes),
         },
-        size: formState.size.trim() || '100 ml',
+        size: formState.size.trim() || '30 ml',
         sizes: [
           {
-            size: formState.size.trim() || '100 ml',
+            size: formState.size.trim() || '30 ml',
             price: Number(formState.price),
             stock: Number(formState.stock),
           },
@@ -300,18 +300,22 @@ export const AdminDashboardPage: React.FC = () => {
     }
   };
 
+  const inputCls =
+    'w-full bg-alabaster border border-stone px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-champagne-dark';
+  const labelCls = 'block text-[10px] uppercase tracking-[0.2em] text-ink-subtle mb-1.5';
+
   return (
-    <div className="page-enter bg-obsidian min-h-screen py-12 px-5 md:px-10">
+    <div className="page-enter bg-alabaster min-h-screen py-12 px-5 md:px-10 text-ink">
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Top Bar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/10">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-stone">
           <div className="flex items-center gap-4">
-            <BrandLogo variant="admin" />
-            <div className="border-l border-white/15 pl-4">
-              <p className="text-[10px] uppercase tracking-[0.26em] text-champagne">
+            <BrandLogo variant="admin" theme="light" />
+            <div className="border-l border-stone pl-4">
+              <p className="text-[10px] uppercase tracking-[0.26em] text-champagne-dark font-medium">
                 DASHBOARD ADMIN
               </p>
-              <p className="text-xs text-ivory-muted">
+              <p className="text-xs text-ink-muted">
                 {user?.email || 'Mode Sandbox Pratinjau Lokal'}
                 {isPreviewMode ? ' (Penyimpanan Pratinjau)' : ''}
               </p>
@@ -324,7 +328,7 @@ export const AdminDashboardPage: React.FC = () => {
               await signOut();
               navigate('/admin/login');
             }}
-            className="inline-flex items-center gap-2 px-5 py-2.5 border border-white/20 text-[10px] uppercase tracking-[0.22em] text-ivory-muted hover:text-ivory hover:border-champagne transition-colors self-start md:self-auto"
+            className="inline-flex items-center gap-2 px-5 py-2.5 border border-stone bg-white text-[10px] uppercase tracking-[0.22em] text-ink-muted hover:text-ink hover:border-champagne-dark transition-colors self-start md:self-auto"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Keluar</span>
@@ -335,8 +339,8 @@ export const AdminDashboardPage: React.FC = () => {
           <div
             className={`p-4 border text-xs ${
               statusMessage.type === 'error'
-                ? 'border-red-400/40 bg-red-950/30 text-red-300'
-                : 'border-champagne/40 bg-charcoal text-champagne'
+                ? 'border-red-300 bg-red-50 text-red-700'
+                : 'border-champagne-dark/40 bg-linen text-champagne-dark font-medium'
             }`}
           >
             {statusMessage.text}
@@ -344,7 +348,7 @@ export const AdminDashboardPage: React.FC = () => {
         )}
 
         {/* Tab Navigasi */}
-        <div className="flex flex-wrap gap-2 border-b border-white/10 pb-4">
+        <div className="flex flex-wrap gap-2 border-b border-stone pb-4">
           {[
             { id: 'products', label: 'Manajemen Produk', icon: Package },
             { id: 'homepage', label: 'Pengaturan Beranda & Logo', icon: Globe },
@@ -359,8 +363,8 @@ export const AdminDashboardPage: React.FC = () => {
                 onClick={() => setActiveTab(tab.id as AdminTab)}
                 className={`inline-flex items-center gap-2 px-5 py-3 text-[10px] uppercase tracking-[0.22em] border transition-colors ${
                   active
-                    ? 'bg-ivory text-obsidian border-ivory font-medium'
-                    : 'border-white/15 text-ivory-muted hover:border-champagne/50'
+                    ? 'bg-obsidian text-ivory border-obsidian font-medium'
+                    : 'bg-white border-stone text-ink-muted hover:border-champagne-dark'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -374,13 +378,13 @@ export const AdminDashboardPage: React.FC = () => {
         {activeTab === 'products' && (
           <div className="space-y-6">
             <div className="flex items-center justify-between">
-              <h2 className="font-serif text-3xl text-ivory">
+              <h2 className="font-serif text-3xl text-ink">
                 Katalog Parfum ({allProducts.length})
               </h2>
               <button
                 type="button"
                 onClick={startCreateProduct}
-                className="inline-flex items-center gap-2 px-6 py-3 bg-champagne text-obsidian text-[10px] uppercase tracking-[0.22em] font-medium hover:bg-champagne-light transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-obsidian text-ivory text-[10px] uppercase tracking-[0.22em] font-medium hover:bg-champagne-dark transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 <span>Tambah Produk Baru</span>
@@ -390,16 +394,16 @@ export const AdminDashboardPage: React.FC = () => {
             {editingProduct && (
               <form
                 onSubmit={handleSaveProduct}
-                className="bg-charcoal/70 border border-champagne/30 p-6 md:p-8 space-y-6"
+                className="bg-white border border-champagne-dark/40 p-6 md:p-8 space-y-6"
               >
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <h3 className="font-serif text-2xl text-ivory">
+                <div className="flex items-center justify-between border-b border-stone pb-4">
+                  <h3 className="font-serif text-2xl text-ink">
                     {formState.id ? `Edit ${formState.name}` : 'Tambah Parfum Baru'}
                   </h3>
                   <button
                     type="button"
                     onClick={() => setEditingProduct(false)}
-                    className="text-xs text-ivory-subtle hover:text-ivory"
+                    className="text-xs text-ink-subtle hover:text-ink"
                   >
                     Batal
                   </button>
@@ -407,9 +411,7 @@ export const AdminDashboardPage: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                      Nama Produk *
-                    </label>
+                    <label className={labelCls}>Nama Produk *</label>
                     <input
                       type="text"
                       required
@@ -417,13 +419,11 @@ export const AdminDashboardPage: React.FC = () => {
                       onChange={(e) =>
                         setFormState({ ...formState, name: e.target.value })
                       }
-                      className="w-full bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                      className={inputCls}
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                      Slug URL
-                    </label>
+                    <label className={labelCls}>Slug URL</label>
                     <input
                       type="text"
                       value={formState.slug}
@@ -431,29 +431,25 @@ export const AdminDashboardPage: React.FC = () => {
                         setFormState({ ...formState, slug: e.target.value })
                       }
                       placeholder="otomatis-dari-nama"
-                      className="w-full bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                      className={inputCls}
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                      Subjudul / Karakter Singkat
-                    </label>
+                    <label className={labelCls}>Subjudul / Karakter Singkat</label>
                     <input
                       type="text"
                       value={formState.subtitle}
                       onChange={(e) =>
                         setFormState({ ...formState, subtitle: e.target.value })
                       }
-                      className="w-full bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                      className={inputCls}
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                      Harga (IDR) *
-                    </label>
+                    <label className={labelCls}>Harga (IDR) *</label>
                     <input
                       type="number"
                       min={0}
@@ -462,13 +458,11 @@ export const AdminDashboardPage: React.FC = () => {
                       onChange={(e) =>
                         setFormState({ ...formState, price: Number(e.target.value) })
                       }
-                      className="w-full bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                      className={inputCls}
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                      Stok *
-                    </label>
+                    <label className={labelCls}>Stok *</label>
                     <input
                       type="number"
                       min={0}
@@ -477,26 +471,22 @@ export const AdminDashboardPage: React.FC = () => {
                       onChange={(e) =>
                         setFormState({ ...formState, stock: Number(e.target.value) })
                       }
-                      className="w-full bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                      className={inputCls}
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                      Ukuran
-                    </label>
+                    <label className={labelCls}>Ukuran</label>
                     <input
                       type="text"
                       value={formState.size}
                       onChange={(e) =>
                         setFormState({ ...formState, size: e.target.value })
                       }
-                      className="w-full bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                      className={inputCls}
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                      Keluarga Aroma
-                    </label>
+                    <label className={labelCls}>Keluarga Aroma</label>
                     <select
                       value={formState.aroma_family}
                       onChange={(e) =>
@@ -505,7 +495,7 @@ export const AdminDashboardPage: React.FC = () => {
                           aroma_family: e.target.value as AromaFamily,
                         })
                       }
-                      className="w-full bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                      className={inputCls}
                     >
                       {['Woody', 'Floral', 'Fresh', 'Oriental', 'Gourmand', 'Aquatic'].map(
                         (f) => (
@@ -520,15 +510,13 @@ export const AdminDashboardPage: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                      Kategori
-                    </label>
+                    <label className={labelCls}>Kategori</label>
                     <select
                       value={formState.category}
                       onChange={(e) =>
                         setFormState({ ...formState, category: e.target.value })
                       }
-                      className="w-full bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                      className={inputCls}
                     >
                       <option value="Extrait de Parfum">Extrait de Parfum</option>
                       <option value="Eau de Parfum">Eau de Parfum</option>
@@ -536,15 +524,13 @@ export const AdminDashboardPage: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                      Koleksi
-                    </label>
+                    <label className={labelCls}>Koleksi</label>
                     <select
                       value={formState.collection}
                       onChange={(e) =>
                         setFormState({ ...formState, collection: e.target.value })
                       }
-                      className="w-full bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                      className={inputCls}
                     >
                       {collections.map((c) => (
                         <option key={c.id} value={c.name}>
@@ -554,24 +540,20 @@ export const AdminDashboardPage: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                      Ketahanan Aroma
-                    </label>
+                    <label className={labelCls}>Ketahanan Aroma</label>
                     <input
                       type="text"
                       value={formState.longevity}
                       onChange={(e) =>
                         setFormState({ ...formState, longevity: e.target.value })
                       }
-                      className="w-full bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                      className={inputCls}
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                    Deskripsi Produk *
-                  </label>
+                  <label className={labelCls}>Deskripsi Produk *</label>
                   <textarea
                     rows={3}
                     required
@@ -579,15 +561,13 @@ export const AdminDashboardPage: React.FC = () => {
                     onChange={(e) =>
                       setFormState({ ...formState, description: e.target.value })
                     }
-                    className="w-full bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                    className={inputCls}
                   />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                      Top Notes (pisahkan dengan koma)
-                    </label>
+                    <label className={labelCls}>Top Notes (pisahkan dengan koma)</label>
                     <input
                       type="text"
                       value={formState.topNotes}
@@ -595,13 +575,11 @@ export const AdminDashboardPage: React.FC = () => {
                         setFormState({ ...formState, topNotes: e.target.value })
                       }
                       placeholder="Saffron, Bergamot"
-                      className="w-full bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                      className={inputCls}
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                      Middle Notes (pisahkan dengan koma)
-                    </label>
+                    <label className={labelCls}>Middle Notes (pisahkan dengan koma)</label>
                     <input
                       type="text"
                       value={formState.middleNotes}
@@ -609,13 +587,11 @@ export const AdminDashboardPage: React.FC = () => {
                         setFormState({ ...formState, middleNotes: e.target.value })
                       }
                       placeholder="Mawar Damaskus, Dupa"
-                      className="w-full bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                      className={inputCls}
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                      Base Notes (pisahkan dengan koma)
-                    </label>
+                    <label className={labelCls}>Base Notes (pisahkan dengan koma)</label>
                     <input
                       type="text"
                       value={formState.baseNotes}
@@ -623,14 +599,14 @@ export const AdminDashboardPage: React.FC = () => {
                         setFormState({ ...formState, baseNotes: e.target.value })
                       }
                       placeholder="Oud Tua, Amber Keemasan"
-                      className="w-full bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                      className={inputCls}
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
+                    <label className={labelCls}>
                       URL Produk Shopee (Tautan Langsung Per Produk)
                     </label>
                     <input
@@ -640,19 +616,19 @@ export const AdminDashboardPage: React.FC = () => {
                         setFormState({ ...formState, shopee_url: e.target.value })
                       }
                       placeholder="https://shopee.co.id/link-produk-resmi-anda"
-                      className="w-full bg-obsidian border border-white/15 px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                      className={inputCls}
                     />
-                    <p className="mt-1 text-[11px] text-ivory-subtle">
+                    <p className="mt-1 text-[11px] text-ink-subtle">
                       Kosongkan apabila produk ini belum tersedia di Shopee.
                     </p>
                   </div>
 
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label className="text-[10px] uppercase tracking-[0.2em] text-ivory-subtle">
+                      <label className="text-[10px] uppercase tracking-[0.2em] text-ink-subtle">
                         URL Foto Produk (satu per baris)
                       </label>
-                      <label className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-champagne cursor-pointer hover:underline">
+                      <label className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-champagne-dark font-medium cursor-pointer hover:underline">
                         <Upload className="w-3 h-3" />
                         <span>Unggah Foto</span>
                         <input
@@ -669,7 +645,7 @@ export const AdminDashboardPage: React.FC = () => {
                       onChange={(e) =>
                         setFormState({ ...formState, imagesText: e.target.value })
                       }
-                      className="w-full bg-obsidian border border-white/15 px-3.5 py-2 text-xs text-ivory focus:outline-none focus:border-champagne"
+                      className="w-full bg-alabaster border border-stone px-3.5 py-2 text-xs text-ink focus:outline-none focus:border-champagne-dark"
                     />
                   </div>
                 </div>
@@ -683,7 +659,7 @@ export const AdminDashboardPage: React.FC = () => {
                   ].map((flag) => (
                     <label
                       key={flag.key}
-                      className="inline-flex items-center gap-2 text-xs text-ivory-muted cursor-pointer"
+                      className="inline-flex items-center gap-2 text-xs text-ink-muted cursor-pointer"
                     >
                       <input
                         type="checkbox"
@@ -696,7 +672,7 @@ export const AdminDashboardPage: React.FC = () => {
                             [flag.key]: e.target.checked,
                           })
                         }
-                        className="accent-champagne"
+                        className="accent-champagne-dark"
                       />
                       <span>{flag.label}</span>
                     </label>
@@ -707,7 +683,7 @@ export const AdminDashboardPage: React.FC = () => {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="px-8 py-3.5 bg-ivory text-obsidian text-[11px] uppercase tracking-[0.24em] font-medium hover:bg-champagne transition-colors disabled:opacity-60"
+                    className="px-8 py-3.5 bg-obsidian text-ivory text-[11px] uppercase tracking-[0.24em] font-medium hover:bg-champagne-dark transition-colors disabled:opacity-60"
                   >
                     {saving ? 'Menyimpan...' : 'Simpan Produk'}
                   </button>
@@ -716,9 +692,9 @@ export const AdminDashboardPage: React.FC = () => {
             )}
 
             {/* Tabel Produk */}
-            <div className="overflow-x-auto border border-white/10">
+            <div className="overflow-x-auto border border-stone bg-white">
               <table className="w-full text-left text-sm">
-                <thead className="bg-charcoal border-b border-white/10 text-[10px] uppercase tracking-[0.22em] text-ivory-subtle">
+                <thead className="bg-linen border-b border-stone text-[10px] uppercase tracking-[0.22em] text-ink-subtle">
                   <tr>
                     <th className="py-3.5 px-4">Parfum</th>
                     <th className="py-3.5 px-4">Koleksi</th>
@@ -730,37 +706,41 @@ export const AdminDashboardPage: React.FC = () => {
                     <th className="py-3.5 px-4 text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/10">
+                <tbody className="divide-y divide-stone">
                   {allProducts.map((p) => (
-                    <tr key={p.id} className="hover:bg-charcoal/40">
+                    <tr key={p.id} className="hover:bg-alabaster/70">
                       <td className="py-4 px-4 flex items-center gap-3">
                         <img
                           src={p.images[0] || '/images/prod-nocturne.jpg'}
                           alt={p.name}
-                          className="w-10 h-12 object-cover bg-charcoal shrink-0"
+                          className="w-10 h-12 object-cover bg-obsidian shrink-0"
                         />
                         <div>
-                          <p className="font-serif text-lg text-ivory">{p.name}</p>
-                          <p className="text-[11px] text-ivory-subtle">{p.size}</p>
+                          <p className="font-serif text-lg text-ink">{p.name}</p>
+                          <p className="text-[11px] text-ink-subtle">{p.size}</p>
                         </div>
                       </td>
-                      <td className="py-4 px-4 text-xs text-ivory-muted">{p.collection}</td>
-                      <td className="py-4 px-4 text-xs text-champagne">{p.aroma_family}</td>
-                      <td className="py-4 px-4 text-xs text-ivory">{formatIDR(p.price)}</td>
-                      <td className="py-4 px-4 text-xs text-ivory-muted">{p.stock}</td>
+                      <td className="py-4 px-4 text-xs text-ink-muted">{p.collection}</td>
+                      <td className="py-4 px-4 text-xs text-champagne-dark font-medium">
+                        {p.aroma_family}
+                      </td>
+                      <td className="py-4 px-4 text-xs text-ink font-medium">
+                        {formatIDR(p.price)}
+                      </td>
+                      <td className="py-4 px-4 text-xs text-ink-muted">{p.stock}</td>
                       <td className="py-4 px-4 text-xs">
                         {isValidShopeeProductUrl(p.shopee_url) ? (
-                          <span className="text-champagne">Tersedia</span>
+                          <span className="text-champagne-dark font-medium">Tersedia</span>
                         ) : (
-                          <span className="text-ivory-subtle">Belum Diatur</span>
+                          <span className="text-ink-subtle">Belum Diatur</span>
                         )}
                       </td>
                       <td className="py-4 px-4 text-xs">
                         <span
                           className={`px-2 py-0.5 border text-[10px] uppercase tracking-wider ${
                             p.is_active
-                              ? 'border-champagne/40 text-champagne'
-                              : 'border-white/20 text-ivory-subtle'
+                              ? 'border-champagne-dark/50 text-champagne-dark bg-linen'
+                              : 'border-stone text-ink-subtle'
                           }`}
                         >
                           {p.is_active ? 'Aktif' : 'Disembunyikan'}
@@ -771,7 +751,7 @@ export const AdminDashboardPage: React.FC = () => {
                           type="button"
                           onClick={() => startEditProduct(p)}
                           aria-label={`Edit ${p.name}`}
-                          className="p-1.5 text-ivory-muted hover:text-champagne inline-flex"
+                          className="p-1.5 text-ink-muted hover:text-champagne-dark inline-flex"
                         >
                           <Edit3 className="w-4 h-4" />
                         </button>
@@ -779,7 +759,7 @@ export const AdminDashboardPage: React.FC = () => {
                           type="button"
                           onClick={() => handleDeleteProduct(p.id, p.name)}
                           aria-label={`Hapus ${p.name}`}
-                          className="p-1.5 text-ivory-subtle hover:text-red-400 inline-flex"
+                          className="p-1.5 text-ink-subtle hover:text-red-600 inline-flex"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -796,31 +776,31 @@ export const AdminDashboardPage: React.FC = () => {
         {activeTab === 'homepage' && (
           <form
             onSubmit={handleSaveSettings}
-            className="bg-charcoal/50 border border-white/10 p-6 md:p-8 space-y-8"
+            className="bg-white border border-stone p-6 md:p-8 space-y-8"
           >
-            <div className="space-y-2 border-b border-white/10 pb-4">
-              <h2 className="font-serif text-3xl text-ivory">
+            <div className="space-y-2 border-b border-stone pb-4">
+              <h2 className="font-serif text-3xl text-ink">
                 Pengaturan Beranda &amp; Aset Resmi Brand
               </h2>
-              <p className="text-xs text-ivory-muted">
+              <p className="text-xs text-ink-muted">
                 Perbarui teks pengumuman, banner hero, narasi editorial, file logo LR resmi,
                 dan tautan kanal resmi toko.
               </p>
             </div>
 
             {/* Unggah Logo Resmi */}
-            <div className="p-5 border border-champagne/30 bg-obsidian space-y-4">
+            <div className="p-5 border border-stone bg-linen space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.24em] text-champagne">
+                  <p className="text-[10px] uppercase tracking-[0.24em] text-champagne-dark font-medium">
                     ASET LOGO RESMI LA REINE
                   </p>
-                  <p className="text-xs text-ivory-muted mt-1">
-                    Unggah file gambar monogram LR asli Anda (PNG/SVG) atau letakkan di{' '}
-                    <code className="text-ivory">public/logo-la-reine.png</code>.
+                  <p className="text-xs text-ink-muted mt-1">
+                    Unggah file gambar monogram LR asli Anda (PNG/SVG) atau gunakan{' '}
+                    <code className="text-ink font-medium">/logo-la-reine.png</code>.
                   </p>
                 </div>
-                <label className="inline-flex items-center gap-2 px-5 py-2.5 border border-champagne text-champagne text-[10px] uppercase tracking-[0.2em] cursor-pointer hover:bg-champagne hover:text-obsidian transition-colors shrink-0">
+                <label className="inline-flex items-center gap-2 px-5 py-2.5 border border-champagne-dark text-champagne-dark font-medium text-[10px] uppercase tracking-[0.2em] bg-white cursor-pointer hover:bg-champagne-dark hover:text-ivory transition-colors shrink-0">
                   <Upload className="w-3.5 h-3.5" />
                   <span>Unggah Logo Resmi</span>
                   <input
@@ -838,16 +818,14 @@ export const AdminDashboardPage: React.FC = () => {
                   setSettingsForm({ ...settingsForm, logo_url: e.target.value })
                 }
                 placeholder="/logo-la-reine.png"
-                className="w-full bg-charcoal border border-white/15 px-3.5 py-2 text-xs text-ivory focus:outline-none focus:border-champagne"
+                className="w-full bg-white border border-stone px-3.5 py-2 text-xs text-ink focus:outline-none focus:border-champagne-dark"
               />
             </div>
 
             {/* Bilah Pengumuman */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-end">
               <div className="md:col-span-9">
-                <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                  Teks Promo Announcement Bar
-                </label>
+                <label className={labelCls}>Teks Promo Announcement Bar</label>
                 <input
                   type="text"
                   value={settingsForm.announcement_text}
@@ -857,11 +835,11 @@ export const AdminDashboardPage: React.FC = () => {
                       announcement_text: e.target.value,
                     })
                   }
-                  className="w-full bg-obsidian border border-white/15 px-4 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                  className={inputCls}
                 />
               </div>
               <div className="md:col-span-3 pb-2">
-                <label className="inline-flex items-center gap-2 text-xs text-ivory-muted cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-xs text-ink-muted cursor-pointer">
                   <input
                     type="checkbox"
                     checked={settingsForm.announcement_active}
@@ -871,7 +849,7 @@ export const AdminDashboardPage: React.FC = () => {
                         announcement_active: e.target.checked,
                       })
                     }
-                    className="accent-champagne"
+                    className="accent-champagne-dark"
                   />
                   <span>Tampilkan Announcement Bar</span>
                 </label>
@@ -881,24 +859,22 @@ export const AdminDashboardPage: React.FC = () => {
             {/* Bagian Hero */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
-                <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                  Headline Hero
-                </label>
+                <label className={labelCls}>Headline Hero</label>
                 <input
                   type="text"
                   value={settingsForm.hero_headline}
                   onChange={(e) =>
                     setSettingsForm({ ...settingsForm, hero_headline: e.target.value })
                   }
-                  className="w-full bg-obsidian border border-white/15 px-4 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                  className={inputCls}
                 />
               </div>
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-[10px] uppercase tracking-[0.2em] text-ivory-subtle">
+                  <label className="text-[10px] uppercase tracking-[0.2em] text-ink-subtle">
                     URL Gambar Banner Hero
                   </label>
-                  <label className="text-[10px] uppercase tracking-[0.18em] text-champagne cursor-pointer hover:underline">
+                  <label className="text-[10px] uppercase tracking-[0.18em] text-champagne-dark font-medium cursor-pointer hover:underline">
                     Unggah Banner
                     <input
                       type="file"
@@ -916,31 +892,27 @@ export const AdminDashboardPage: React.FC = () => {
                   onChange={(e) =>
                     setSettingsForm({ ...settingsForm, hero_image_url: e.target.value })
                   }
-                  className="w-full bg-obsidian border border-white/15 px-4 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                  className={inputCls}
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                Subheadline Hero
-              </label>
+              <label className={labelCls}>Subheadline Hero</label>
               <textarea
                 rows={2}
                 value={settingsForm.hero_subheadline}
                 onChange={(e) =>
                   setSettingsForm({ ...settingsForm, hero_subheadline: e.target.value })
                 }
-                className="w-full bg-obsidian border border-white/15 px-4 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                className={inputCls}
               />
             </div>
 
             {/* Koleksi Pilihan */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
-                <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                  Judul Koleksi Pilihan
-                </label>
+                <label className={labelCls}>Judul Koleksi Pilihan</label>
                 <input
                   type="text"
                   value={settingsForm.featured_collection_title}
@@ -950,13 +922,11 @@ export const AdminDashboardPage: React.FC = () => {
                       featured_collection_title: e.target.value,
                     })
                   }
-                  className="w-full bg-obsidian border border-white/15 px-4 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                  className={inputCls}
                 />
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                  URL Gambar Koleksi Pilihan
-                </label>
+                <label className={labelCls}>URL Gambar Koleksi Pilihan</label>
                 <input
                   type="text"
                   value={settingsForm.featured_collection_image_url}
@@ -966,15 +936,13 @@ export const AdminDashboardPage: React.FC = () => {
                       featured_collection_image_url: e.target.value,
                     })
                   }
-                  className="w-full bg-obsidian border border-white/15 px-4 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                  className={inputCls}
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                Deskripsi Koleksi Pilihan
-              </label>
+              <label className={labelCls}>Deskripsi Koleksi Pilihan</label>
               <textarea
                 rows={2}
                 value={settingsForm.featured_collection_description}
@@ -984,16 +952,14 @@ export const AdminDashboardPage: React.FC = () => {
                     featured_collection_description: e.target.value,
                   })
                 }
-                className="w-full bg-obsidian border border-white/15 px-4 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                className={inputCls}
               />
             </div>
 
             {/* Sosial & Kanal Toko */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div>
-                <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                  URL Instagram
-                </label>
+                <label className={labelCls}>URL Instagram</label>
                 <input
                   type="url"
                   value={settingsForm.instagram_url}
@@ -1001,13 +967,11 @@ export const AdminDashboardPage: React.FC = () => {
                     setSettingsForm({ ...settingsForm, instagram_url: e.target.value })
                   }
                   placeholder="https://instagram.com/..."
-                  className="w-full bg-obsidian border border-white/15 px-4 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                  className={inputCls}
                 />
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                  URL TikTok
-                </label>
+                <label className={labelCls}>URL TikTok</label>
                 <input
                   type="url"
                   value={settingsForm.tiktok_url}
@@ -1015,13 +979,11 @@ export const AdminDashboardPage: React.FC = () => {
                     setSettingsForm({ ...settingsForm, tiktok_url: e.target.value })
                   }
                   placeholder="https://tiktok.com/@..."
-                  className="w-full bg-obsidian border border-white/15 px-4 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                  className={inputCls}
                 />
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-[0.2em] text-ivory-subtle mb-1.5">
-                  URL Toko Resmi Shopee
-                </label>
+                <label className={labelCls}>URL Toko Resmi Shopee</label>
                 <input
                   type="url"
                   value={settingsForm.shopee_store_url}
@@ -1032,7 +994,7 @@ export const AdminDashboardPage: React.FC = () => {
                     })
                   }
                   placeholder="https://shopee.co.id/..."
-                  className="w-full bg-obsidian border border-white/15 px-4 py-2.5 text-sm text-ivory focus:outline-none focus:border-champagne"
+                  className={inputCls}
                 />
               </div>
             </div>
@@ -1040,7 +1002,7 @@ export const AdminDashboardPage: React.FC = () => {
             <button
               type="submit"
               disabled={saving}
-              className="px-8 py-4 bg-ivory text-obsidian text-[11px] uppercase tracking-[0.24em] font-medium hover:bg-champagne transition-colors disabled:opacity-60"
+              className="px-8 py-4 bg-obsidian text-ivory text-[11px] uppercase tracking-[0.24em] font-medium hover:bg-champagne-dark transition-colors disabled:opacity-60"
             >
               {saving ? 'Menyimpan...' : 'Simpan Pengaturan Beranda & Brand'}
             </button>
@@ -1050,65 +1012,72 @@ export const AdminDashboardPage: React.FC = () => {
         {/* TAB 3: AKTIVITAS KERANJANG & NEWSLETTER */}
         {activeTab === 'activity' && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div className="bg-charcoal/50 border border-white/10 p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <h2 className="font-serif text-2xl text-ivory">
+            <div className="bg-white border border-stone p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-stone pb-3">
+                <h2 className="font-serif text-2xl text-ink">
                   Aktivitas Tas Belanja &amp; Klik Shopee
                 </h2>
-                <span className="text-xs text-champagne">{cartEvents.length} aktivitas</span>
+                <span className="text-xs text-champagne-dark font-medium">
+                  {cartEvents.length} aktivitas
+                </span>
               </div>
-              <p className="text-xs text-ivory-subtle">
+              <p className="text-xs text-ink-subtle">
                 Catatan aktivitas pengunjung saat menambahkan produk ke tas belanja atau
                 membuka tautan produk Shopee. Tidak ada data transaksi palsu.
               </p>
 
               {cartEvents.length === 0 ? (
-                <p className="text-sm text-ivory-muted py-6">
+                <p className="text-sm text-ink-muted py-6">
                   Belum ada aktivitas tas belanja maupun klik Shopee yang tercatat.
                 </p>
               ) : (
-                <div className="divide-y divide-white/10 max-h-96 overflow-y-auto">
+                <div className="divide-y divide-stone max-h-96 overflow-y-auto">
                   {cartEvents.map((ev) => (
-                    <div key={ev.id} className="py-3 flex items-center justify-between gap-4 text-xs">
+                    <div
+                      key={ev.id}
+                      className="py-3 flex items-center justify-between gap-4 text-xs"
+                    >
                       <div>
-                        <p className="text-ivory font-medium">{ev.product_name}</p>
-                        <p className="text-ivory-subtle">
+                        <p className="text-ink font-medium">{ev.product_name}</p>
+                        <p className="text-ink-subtle">
                           {ev.event_type === 'shopee_redirect'
                             ? 'Membuka Link Shopee'
                             : 'Ditambahkan ke Tas'}{' '}
                           &middot; {ev.size} &times; {ev.quantity}
                         </p>
                       </div>
-                      <span className="text-champagne">{formatIDR(ev.subtotal)}</span>
+                      <span className="text-champagne-dark font-medium">
+                        {formatIDR(ev.subtotal)}
+                      </span>
                     </div>
                   ))}
                 </div>
               )}
             </div>
 
-            <div className="bg-charcoal/50 border border-white/10 p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <h2 className="font-serif text-2xl text-ivory">
+            <div className="bg-white border border-stone p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-stone pb-3">
+                <h2 className="font-serif text-2xl text-ink">
                   Pelanggan Newsletter
                 </h2>
-                <span className="text-xs text-champagne">
+                <span className="text-xs text-champagne-dark font-medium">
                   {subscribers.length} pelanggan
                 </span>
               </div>
 
               {subscribers.length === 0 ? (
-                <p className="text-sm text-ivory-muted py-6">
+                <p className="text-sm text-ink-muted py-6">
                   Belum ada pelanggan newsletter yang terdaftar.
                 </p>
               ) : (
-                <div className="divide-y divide-white/10 max-h-96 overflow-y-auto">
+                <div className="divide-y divide-stone max-h-96 overflow-y-auto">
                   {subscribers.map((sub) => (
                     <div
                       key={sub.id}
                       className="py-3 flex items-center justify-between text-xs"
                     >
-                      <span className="text-ivory">{sub.email}</span>
-                      <span className="text-ivory-subtle">
+                      <span className="text-ink">{sub.email}</span>
+                      <span className="text-ink-subtle">
                         {new Date(sub.created_at).toLocaleDateString('id-ID')}
                       </span>
                     </div>

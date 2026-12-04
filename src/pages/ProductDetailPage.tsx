@@ -33,7 +33,7 @@ export const ProductDetailPage: React.FC = () => {
     if (product) {
       setSelectedSize(
         product.sizes && product.sizes.length > 0
-          ? product.sizes[product.sizes.length - 1].size
+          ? product.sizes[0].size
           : product.size
       );
     }
@@ -42,15 +42,17 @@ export const ProductDetailPage: React.FC = () => {
 
   if (!product) {
     return (
-      <div className="page-enter py-32 px-5 text-center space-y-6">
-        <p className="text-[10px] uppercase tracking-[0.32em] text-champagne">TIDAK DITEMUKAN</p>
-        <h1 className="font-serif text-4xl text-ivory">Parfum Tidak Ditemukan</h1>
-        <p className="text-sm text-ivory-muted">
+      <div className="page-enter py-32 px-5 text-center space-y-6 bg-alabaster">
+        <p className="text-[10px] uppercase tracking-[0.32em] text-champagne-dark font-medium">
+          TIDAK DITEMUKAN
+        </p>
+        <h1 className="font-serif text-4xl text-ink">Parfum Tidak Ditemukan</h1>
+        <p className="text-sm text-ink-muted">
           Kreasi parfum yang Anda cari belum tersedia atau telah dipindahkan.
         </p>
         <Link
           to="/shop"
-          className="inline-block px-8 py-3.5 bg-ivory text-obsidian text-[11px] uppercase tracking-[0.22em] font-medium hover:bg-champagne transition-colors"
+          className="inline-block px-8 py-3.5 bg-obsidian text-ivory text-[11px] uppercase tracking-[0.22em] font-medium hover:bg-champagne-dark transition-colors"
         >
           Kembali ke Katalog
         </Link>
@@ -74,11 +76,11 @@ export const ProductDetailPage: React.FC = () => {
   const related = products.filter((p) => p.id !== product.id).slice(0, 3);
 
   return (
-    <div className="page-enter bg-obsidian py-12 md:py-20 px-5 md:px-10">
+    <div className="page-enter bg-alabaster py-12 md:py-20 px-5 md:px-10">
       <div className="max-w-7xl mx-auto">
         <Link
           to="/shop"
-          className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-ivory-muted hover:text-champagne transition-colors mb-10"
+          className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-ink-muted hover:text-champagne-dark transition-colors mb-10"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Kembali ke Katalog</span>
@@ -87,7 +89,7 @@ export const ProductDetailPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Galeri Produk */}
           <div className="lg:col-span-6 space-y-4">
-            <div className="aspect-[4/5] bg-charcoal border border-white/10 overflow-hidden">
+            <div className="aspect-[4/5] bg-obsidian border border-stone overflow-hidden">
               <img
                 src={gallery[selectedImageIdx] || gallery[0]}
                 alt={product.name}
@@ -104,8 +106,8 @@ export const ProductDetailPage: React.FC = () => {
                     onClick={() => setSelectedImageIdx(idx)}
                     className={`aspect-[4/5] border overflow-hidden transition-colors ${
                       selectedImageIdx === idx
-                        ? 'border-champagne'
-                        : 'border-white/10 opacity-70 hover:opacity-100'
+                        ? 'border-champagne-dark ring-1 ring-champagne-dark'
+                        : 'border-stone opacity-75 hover:opacity-100'
                     }`}
                   >
                     <img
@@ -121,73 +123,73 @@ export const ProductDetailPage: React.FC = () => {
 
           {/* Detail Produk */}
           <div className="lg:col-span-6 space-y-8">
-            <div className="space-y-3 pb-6 border-b border-white/10">
-              <div className="flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[0.26em] text-champagne">
+            <div className="space-y-3 pb-6 border-b border-stone">
+              <div className="flex flex-wrap items-center gap-3 text-[10px] uppercase tracking-[0.26em] text-champagne-dark font-medium">
                 <span>{product.collection}</span>
                 <span>&middot;</span>
                 <span>{product.aroma_family}</span>
               </div>
-              <h1 className="font-serif text-4xl md:text-5xl text-ivory font-normal tracking-wide">
+              <h1 className="font-serif text-4xl md:text-5xl text-ink font-normal tracking-wide">
                 {product.name}
               </h1>
               {product.subtitle && (
-                <p className="text-sm text-ivory-muted font-light">{product.subtitle}</p>
+                <p className="text-sm text-ink-muted font-light">{product.subtitle}</p>
               )}
               <div className="pt-3 flex items-baseline justify-between">
-                <p className="text-2xl tracking-wider text-ivory font-light">
+                <p className="text-2xl tracking-wider text-ink font-medium">
                   {formatIDR(activePrice)}
                 </p>
-                <span className="text-[11px] uppercase tracking-[0.2em] text-ivory-subtle">
+                <span className="text-[11px] uppercase tracking-[0.2em] text-ink-subtle">
                   {activeStock > 0 ? `Stok Tersedia (${activeStock})` : 'Stok Habis'}
                 </span>
               </div>
             </div>
 
             {/* Deskripsi */}
-            <p className="text-sm md:text-base text-ivory-muted leading-loose font-light">
+            <p className="text-sm md:text-base text-ink-muted leading-loose font-light">
               {product.description}
             </p>
 
             {/* Piramida Notes Aroma */}
-            <div className="bg-charcoal/50 border border-white/10 p-6 space-y-5">
-              <p className="text-[10px] uppercase tracking-[0.28em] text-champagne">
+            <div className="bg-linen border border-stone p-6 space-y-5">
+              <p className="text-[10px] uppercase tracking-[0.28em] text-champagne-dark font-medium">
                 Piramida Komposisi Aroma
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.22em] text-ivory-subtle mb-2">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-ink-subtle mb-2">
                     Top Notes
                   </p>
-                  <p className="text-sm text-ivory font-light leading-relaxed">
+                  <p className="text-sm text-ink font-light leading-relaxed">
                     {product.fragrance_notes.top.join(', ') || '—'}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.22em] text-ivory-subtle mb-2">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-ink-subtle mb-2">
                     Middle Notes
                   </p>
-                  <p className="text-sm text-ivory font-light leading-relaxed">
+                  <p className="text-sm text-ink font-light leading-relaxed">
                     {product.fragrance_notes.middle.join(', ') || '—'}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.22em] text-ivory-subtle mb-2">
+                  <p className="text-[10px] uppercase tracking-[0.22em] text-ink-subtle mb-2">
                     Base Notes
                   </p>
-                  <p className="text-sm text-ivory font-light leading-relaxed">
+                  <p className="text-sm text-ink font-light leading-relaxed">
                     {product.fragrance_notes.base.join(', ') || '—'}
                   </p>
                 </div>
               </div>
 
               {(product.longevity || product.concentration) && (
-                <div className="pt-4 border-t border-white/10 flex flex-wrap gap-6 text-xs text-ivory-muted">
+                <div className="pt-4 border-t border-stone flex flex-wrap gap-6 text-xs text-ink-muted">
                   {product.concentration && (
                     <span>Konsentrasi: {product.concentration}</span>
                   )}
                   {product.longevity && (
                     <span className="inline-flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-champagne" />
+                      <Clock className="w-3.5 h-3.5 text-champagne-dark" />
                       Ketahanan: {product.longevity}
                     </span>
                   )}
@@ -198,7 +200,7 @@ export const ProductDetailPage: React.FC = () => {
             {/* Pilihan Ukuran & Jumlah */}
             <div className="space-y-5">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.24em] text-ivory-subtle mb-3">
+                <p className="text-[10px] uppercase tracking-[0.24em] text-ink-subtle mb-3">
                   Pilih Ukuran
                 </p>
                 <div className="flex flex-wrap gap-3">
@@ -212,8 +214,8 @@ export const ProductDetailPage: React.FC = () => {
                       }}
                       className={`px-5 py-2.5 border text-xs tracking-wider transition-colors ${
                         activeSizeObj.size === opt.size
-                          ? 'bg-ivory text-obsidian border-ivory font-medium'
-                          : 'border-white/20 text-ivory-muted hover:border-champagne'
+                          ? 'bg-obsidian text-ivory border-obsidian font-medium'
+                          : 'bg-white border-stone text-ink-muted hover:border-champagne-dark'
                       }`}
                     >
                       {opt.size}
@@ -223,23 +225,23 @@ export const ProductDetailPage: React.FC = () => {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <div className="inline-flex items-center justify-between border border-white/20 px-3 py-2 sm:w-36">
+                <div className="inline-flex items-center justify-between border border-stone bg-white px-3 py-2 sm:w-36">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     aria-label="Kurangi jumlah"
-                    className="p-1.5 text-ivory-muted hover:text-ivory"
+                    className="p-1.5 text-ink-muted hover:text-ink"
                   >
                     <Minus className="w-4 h-4" />
                   </button>
-                  <span className="text-sm text-ivory">{quantity}</span>
+                  <span className="text-sm text-ink">{quantity}</span>
                   <button
                     type="button"
                     onClick={() =>
                       setQuantity((q) => Math.min(Math.max(1, activeStock), q + 1))
                     }
                     aria-label="Tambah jumlah"
-                    className="p-1.5 text-ivory-muted hover:text-ivory"
+                    className="p-1.5 text-ink-muted hover:text-ink"
                   >
                     <Plus className="w-4 h-4" />
                   </button>
@@ -249,7 +251,7 @@ export const ProductDetailPage: React.FC = () => {
                   type="button"
                   disabled={activeStock <= 0}
                   onClick={() => addToCart(product, activeSizeObj.size, quantity)}
-                  className="flex-1 inline-flex items-center justify-center gap-2.5 py-4 px-8 bg-ivory text-obsidian text-[11px] uppercase tracking-[0.24em] font-medium hover:bg-champagne transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="flex-1 inline-flex items-center justify-center gap-2.5 py-4 px-8 bg-obsidian text-ivory text-[11px] uppercase tracking-[0.24em] font-medium hover:bg-champagne-dark transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   <span>{activeStock > 0 ? 'Tambah ke Keranjang' : 'Stok Habis'}</span>
@@ -274,14 +276,14 @@ export const ProductDetailPage: React.FC = () => {
                         shopee_url: product.shopee_url,
                       });
                     }}
-                    className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-8 border border-champagne text-champagne text-[11px] uppercase tracking-[0.24em] hover:bg-champagne hover:text-obsidian transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-8 border border-champagne-dark text-champagne-dark font-medium text-[11px] uppercase tracking-[0.24em] hover:bg-champagne-dark hover:text-ivory transition-colors"
                   >
                     <span>Beli via Shopee</span>
                     <ExternalLink className="w-4 h-4" />
                   </a>
                 ) : (
-                  <div className="flex items-start gap-3 p-4 border border-white/15 bg-charcoal/50 text-xs text-ivory-muted leading-relaxed">
-                    <AlertCircle className="w-4 h-4 text-champagne shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-3 p-4 border border-stone bg-linen text-xs text-ink-muted leading-relaxed">
+                    <AlertCircle className="w-4 h-4 text-champagne-dark shrink-0 mt-0.5" />
                     <p>
                       Produk ini belum tersedia untuk pembelian melalui Shopee. Tautan resmi
                       Shopee untuk produk ini dapat ditambahkan melalui Admin Dashboard.
@@ -295,19 +297,19 @@ export const ProductDetailPage: React.FC = () => {
 
         {/* Produk Terkait */}
         {related.length > 0 && (
-          <section className="mt-28 pt-16 border-t border-white/10">
+          <section className="mt-28 pt-16 border-t border-stone">
             <div className="flex items-end justify-between mb-10">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.32em] text-champagne mb-2">
+                <p className="text-[10px] uppercase tracking-[0.32em] text-champagne-dark font-medium mb-2">
                   REKOMENDASI SERUPA
                 </p>
-                <h2 className="font-serif text-3xl md:text-4xl text-ivory">
+                <h2 className="font-serif text-3xl md:text-4xl text-ink">
                   Kreasi Lainnya untuk Anda
                 </h2>
               </div>
               <Link
                 to="/shop"
-                className="text-[10px] uppercase tracking-[0.22em] text-ivory-muted hover:text-champagne"
+                className="text-[10px] uppercase tracking-[0.22em] text-ink-muted hover:text-ink"
               >
                 Lihat Semua
               </Link>
